@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Righteous&display=swap');
+
+:root {
+  --looper-title-size: clamp(2rem, 6vw, 4rem); /* ~32–64px */
+}
+
+.title {
+  font-family: 'Righteous', system-ui, sans-serif;
+  font-size: var(--looper-title-size);
+  line-height: 1.05;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+  display: inline-block;
+}
+
+.lettersRow {
+  display: inline-block;
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: dropIn var(--drop-duration, 520ms) cubic-bezier(.2,.8,.2,1.1) forwards;
+  will-change: transform, opacity;
+}
+
+.space {
+  display: inline-block;
+  width: 0.35ch;
+}
+
+@keyframes dropIn {
+  0% { opacity: 0; transform: translateY(30px) scale(0.98); }
+  70% { opacity: 1; transform: translateY(-2px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+

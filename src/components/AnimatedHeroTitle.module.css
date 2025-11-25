@@ -1,0 +1,125 @@
+/* Google Fonts for this component (kept local to the module per spec) */
+@import url('https://fonts.googleapis.com/css2?family=Righteous&family=Space+Grotesk:wght@300;400;500;600&display=swap');
+
+:root {
+  --title-size: clamp(2rem, 6vw, 4rem); /* ~32–64px responsive */
+}
+
+.heroTitle {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  font-size: var(--title-size);
+  line-height: 1.05;
+  color: #fff;
+  display: inline-block;
+  /* Sheen container */
+}
+
+/* Sheen sweep */
+.heroTitle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 70%);
+  transform: translateX(-120%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sheenActive::after {
+  opacity: 1;
+  animation: sheenSweep var(--sheen-duration, 900ms) ease-out 1 forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes sheenSweep {
+  0% { transform: translateX(-120%); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateX(120%); opacity: 0; }
+}
+
+/* Brand part */
+.brandWrap {
+  display: inline-block;
+  margin-right: 0.4ch;
+  font-family: 'Righteous', system-ui, sans-serif;
+  letter-spacing: 0.8px;
+}
+
+.brandGlow {
+  text-shadow: 0 0 0 rgba(59,130,246,0);
+}
+
+.glowActive .brandWrap {
+  text-shadow: 0 0 18px rgba(59,130,246,0.45);
+  transition: text-shadow 420ms ease;
+}
+
+.brandChar {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(28px) rotateX(14deg) scale(0.92);
+  transform-origin: bottom center;
+  animation: brandIn var(--brand-duration, 480ms) cubic-bezier(.2, .8, .2, 1.2) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes brandIn {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) rotateX(14deg) scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) rotateX(0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0) scale(1);
+  }
+}
+
+/* Rest words */
+.restWrap {
+  display: inline-block;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  white-space: pre-wrap;
+}
+
+.restWord {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(18px);
+  animation: wordIn var(--word-duration, 560ms) cubic-bezier(.2,.8,.2,1) forwards;
+  will-change: transform, opacity;
+}
+
+.restWord + .restWord { margin-left: 0.35ch; }
+
+@keyframes wordIn {
+  0% { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Optional: per-letter animation for the rest */
+.restChar {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(18px) rotateX(10deg) scale(0.96);
+  transform-origin: bottom center;
+  animation: brandIn var(--rest-duration, 440ms) cubic-bezier(.2, .8, .2, 1.2) forwards;
+  will-change: transform, opacity;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .brandChar,
+  .restWord,
+  .heroTitle::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
