@@ -2,6 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { Calendar, MapPin, Users, Award, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import divyanshuCert from "@/assets/achievments/Divyanshu Chauhan.jpg";
+import aaratiCert from "@/assets/achievments/aarat.png";
+import mihirCert from "@/assets/achievments/mihir.jpg";
+import vineetCert from "@/assets/achievments/Vineet Panwar.jpg";
+import abhayCert from "@/assets/achievments/Abhay Pratap Yadav.jpg";
 
 interface Achievement {
   id: string;
@@ -24,8 +29,8 @@ const achievements: Achievement[] = [
     date: "31 Oct – 1 Nov 2025",
     location: "Faridabad, India",
     highlight: "Presented an AI-powered SaaS platform for adaptive exam preparation at the 3rd International Conference on Advances in Computing, Communication and Information Technology.",
-    image: "src/assets/achievments/Divyanshu Chauhan.jpg",
-    certificateUrl: "src/assets/achievments/Divyanshu Chauhan.jpg"
+    image: divyanshuCert,
+    certificateUrl: divyanshuCert
   },
   {
     id: "ach-2",
@@ -35,8 +40,8 @@ const achievements: Achievement[] = [
     date: "14 – 15 Nov 2025",
     location: "Faridabad, India",
     highlight: "Delivered insights on real-time user behaviour analytics with AI-driven heatmaps at the International Conference on Digital Innovation for Sustainable Solutions.",
-    image: "src/assets/achievments/aarat.png",
-    certificateUrl: "src/assets/achievments/aarat.png"
+    image: aaratiCert,
+    certificateUrl: aaratiCert
   },
   {
     id: "ach-3",
@@ -46,8 +51,8 @@ const achievements: Achievement[] = [
     date: "18 – 20 Sep 2024",
     location: "Greater Noida, India",
     highlight: "Showcased a multi-modal speech processing framework for emotion detection at the International Conference on Contemporary Computing and Informatics.",
-    image: "src/assets/achievments/mihir.jpg",
-    certificateUrl: "src/assets/achievments/mihir.jpg"
+    image: mihirCert,
+    certificateUrl: mihirCert
   },
   {
     id: "ach-4",
@@ -57,8 +62,8 @@ const achievements: Achievement[] = [
     date: "31 Oct – 1 Nov 2025",
     location: "Faridabad, India",
     highlight: "Introduced evolutionary optimisation strategies for urban traffic flow during ICAICCIT 2025 technical sessions.",
-    image: "src/assets/achievments/Vineet Panwar.jpg",
-    certificateUrl: "src/assets/achievments/Vineet Panwar.jpg"
+    image: vineetCert,
+    certificateUrl: vineetCert
   },
   {
     id: "ach-5",
@@ -68,8 +73,8 @@ const achievements: Achievement[] = [
     date: "31 Oct – 1 Nov 2025",
     location: "Faridabad, India",
     highlight: "Proposed a blockchain architecture that safeguards in-game digital assets for next-generation gaming experiences.",
-    image: "src/assets/achievments/Abhay Pratap Yadav.jpg",
-    certificateUrl: "src/assets/achievments/Abhay Pratap Yadav.jpg"
+    image: abhayCert,
+    certificateUrl: abhayCert
   }
 ];
 
