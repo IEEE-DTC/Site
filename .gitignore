@@ -1,4 +1,14 @@
-# Logs
+# Ignore everything by default
+/*
+
+# Do not ignore the src folder
+!/src/
+
+# Optional: If there are specific files or subfolders within `src` you want to ignore, you can add them below
+# For example:
+# /src/some-folder-to-ignore/
+
+# Keep the following as is
 logs
 *.log
 npm-debug.log*
@@ -22,3 +32,4 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
