@@ -326,7 +326,8 @@
 
 /* Basic element fallbacks */
 * { border-color: hsl(var(--border)); }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { overflow-x: hidden; }
 
 /* Dark navy gradient background */
 .dark body { 
@@ -389,3 +390,18 @@ button:active, .btn:active, [role="button"]:active {
   transform: translateY(0);
 }
 
+/* Mobile responsiveness */
+@media (max-width: 640px) {
+  section {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .scroll-offset {
+    scroll-margin-top: 4rem;
+  }
+
+  h1 { font-size: clamp(2rem, 8vw, 3rem) !important; }
+  h2 { font-size: clamp(1.5rem, 5vw, 2rem) !important; }
+  h3 { font-size: clamp(1.2rem, 4vw, 1.5rem) !important; }
+}

@@ -6,6 +6,7 @@ import webBiImg from "@/assets/web bi.jpg";
 import techSagarImg from "@/assets/tech sagar.jpg";
 import inauguralImg from "@/assets/inaugural.jpg";
 import expertTalkImg from "@/assets/expert talk.jpeg";
+import upcomingEventImg from "@/assets/Dr. Aakarsh Malhotra.jpeg";
 
 interface Event {
   id: string;
@@ -67,6 +68,17 @@ const events: Event[] = [
     image: expertTalkImg,
     status: "completed",
     category: "Expert Talk"
+  },
+  {
+    id: "5",
+    title: "Turning Projects Into Research Papers",
+    date: "April 10, 2026",
+    time: "10:30 AM",
+    location: "Seminar Hall, DTC Campus",
+    description: "Speaker session by Dr. Aakarsh Malhotra (Director Data Science, Mastercard AI garage) on transforming ideas into research publications, scholarly publishing, and higher education pathways.",
+    image: upcomingEventImg,
+    status: "upcoming",
+    registrationUrl: "#"
   }
 ];
 
@@ -78,7 +90,7 @@ interface EventCardProps {
 
 const EventCard = ({ event, index, isVisible }: EventCardProps) => {
   const isEven = index % 2 === 0;
-  const isExpertEvent = event.id === "4";
+  const isExpertEvent = event.id === "4" || event.id === "5";
   const [cardVisible, setCardVisible] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
   
@@ -125,7 +137,7 @@ const EventCard = ({ event, index, isVisible }: EventCardProps) => {
               </div>
             )}
             {/* Status Badge */}
-            <div className="absolute top-6 right-6 z-20">
+            <div className="absolute top-2 right-6 z-20">
               <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
                 event.status === 'upcoming' 
                   ? 'bg-gradient-to-r from-primary to-blue-500 text-white shadow-lg' 
@@ -140,7 +152,7 @@ const EventCard = ({ event, index, isVisible }: EventCardProps) => {
                 src={event.image}
                 alt={event.title}
                 className={`w-full h-full transition-transform duration-700 rounded-xl ${isExpertEvent ? 'object-contain group-hover:scale-100' : 'object-cover group-hover:scale-105'}`}
-                style={{ maxHeight: isExpertEvent ? '28rem' : '32rem' }}
+                style={{ maxHeight: isExpertEvent ? '24rem' : '28rem' }}
               />
             </div>
           </div>
@@ -152,7 +164,7 @@ const EventCard = ({ event, index, isVisible }: EventCardProps) => {
        className={`w-full lg:basis-5/12 space-y-8 transition-all duration-1000 ease-out`}>
         <div className="space-y-6">
           <div className="space-y-4">
-            <h3 className="text-3xl font-display font-bold text-white leading-tight group-hover:text-primary transition-colors duration-300">
+            <h3 className="text-xl sm:text-3xl font-display font-bold text-white leading-tight group-hover:text-primary transition-colors duration-300">
               {event.title}
             </h3>
             
@@ -162,26 +174,26 @@ const EventCard = ({ event, index, isVisible }: EventCardProps) => {
                 <div className="p-2 bg-primary/20 rounded-lg mr-4 group-hover:bg-primary/30 transition-colors duration-300">
                   <Calendar className="h-5 w-5 text-primary" />
                 </div>
-                <span className="text-lg font-medium">{event.date}</span>
+                <span className="text-base sm:text-lg font-medium">{event.date}</span>
               </div>
               
               <div className="flex items-center text-slate-300 group-hover:text-white transition-colors duration-300">
                 <div className="p-2 bg-primary/20 rounded-lg mr-4 group-hover:bg-primary/30 transition-colors duration-300">
                   <Clock className="h-5 w-5 text-primary" />
                 </div>
-                <span className="text-lg font-medium">{event.time}</span>
+                <span className="text-base sm:text-lg font-medium">{event.time}</span>
               </div>
               
               <div className="flex items-center text-slate-300 group-hover:text-white transition-colors duration-300">
                 <div className="p-2 bg-primary/20 rounded-lg mr-4 group-hover:bg-primary/30 transition-colors duration-300">
                   <MapPin className="h-5 w-5 text-primary" />
                 </div>
-                <span className="text-lg font-medium">{event.location}</span>
+                <span className="text-base sm:text-lg font-medium">{event.location}</span>
               </div>
             </div>
           </div>
 
-          <p className="text-slate-300 leading-relaxed text-lg max-w-xl">
+          <p className="text-slate-300 leading-relaxed text-base sm:text-lg max-w-xl">
             {event.description}
           </p>
         </div>

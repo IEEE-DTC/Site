@@ -14,17 +14,8 @@ interface TeamMember {
 const teamMembers: TeamMember[] = [
   // Faculty & Management
   {
-    name: "Dr. K.K. Singh",
-    role: "Director, Delhi Technical Campus",
-    linkedin: "https://www.linkedin.com/in/kkmpec",
-  image: "/images/Dr. K.K. Singh.png",
-    category: "faculty",
-    achievements: ["15+ Years Experience", "Industry Expert"],
-    expertise: ["Leadership", "Strategic Planning"]
-  },
-  {
     name: "Dr. Piyush Yadav", 
-    role: "Dean, Delhi Technical Campus",
+    role: "Director, Delhi Technical Campus",
     linkedin: "https://www.linkedin.com/in/dr-piyush-yadav-553189107/",
   image: "/images/Dr. Piyush Yadav.png",
     category: "faculty",
@@ -41,7 +32,7 @@ const teamMembers: TeamMember[] = [
     expertise: ["Student Development", "IEEE Activities"]
   },
   {
-    name: "Madhumita Mahapatra",
+    name: "Dr. Madhumita Mahapatra",
     role: "Faculty Coordinator",
     linkedin: "https://www.linkedin.com/in/dr-madhumita-mahapatra-46950363/",
   image: "/images/Dr. Madhumita Mahaptra.png",
@@ -60,26 +51,8 @@ const teamMembers: TeamMember[] = [
   },
   // Student Core Team
   {
-    name: "Arjun Gaur",
-    role: "Chairperson",
-    linkedin: "https://www.linkedin.com/in/arjungaur2727/",
-  image: "/images/Arjun_Gaur.png",
-    category: "student",
-    achievements: ["Leadership Excellence", "IEEE Champion"],
-    expertise: ["Leadership", "Strategic Planning"]
-  },
-  {
-    name: "Om Gupta",
-    role: "Vice Chairperson", 
-    linkedin: "https://www.linkedin.com/in/om-gupta-600143291/",
-  image: "/images/Om Gupta.png",
-    category: "student",
-    achievements: ["Team Leader", "Innovation Champion"],
-    expertise: ["Team Management", "Innovation"]
-  },
-  {
     name: "Sanya Puri",
-    role: "Secretary",
+    role: "Chairperson",
     linkedin: "https://www.linkedin.com/in/sanya-puri-a24a44321/",
   image: "/images/Sanya Puri.png",
     category: "student",
@@ -88,7 +61,7 @@ const teamMembers: TeamMember[] = [
   },
   {
     name: "Sarthak Jain", 
-    role: "Web Master",
+    role: "Vice-Chairperson",
     linkedin: "https://www.linkedin.com/in/oksarthak/",
   image: "/images/Sarthak Jain.png",
     category: "student",
@@ -96,22 +69,61 @@ const teamMembers: TeamMember[] = [
     expertise: ["Web Development", "Digital Technology"]
   },
   {
-    name: "Raghav Jindal",
-    role: "Digital Media & Outreach Lead",
-    linkedin: "https://www.linkedin.com/in/raghav-jindal-a12bab226/",
-  image: "/images/Raghav Jindal.png",
+    name: "Snigdh Bhatia",
+    role: "Secretary",
+    image: "/images/placeholder.png",
     category: "student",
-    achievements: ["Digital Marketing", "Outreach Expert"],
-    expertise: ["Digital Media", "Outreach"]
+    expertise: ["Management", "IEEE Activities"]
   },
   {
-    name: "Shourya Chetan",
-    role: "Social Media Lead",
-    linkedin: "https://www.linkedin.com/in/shourya-chetan-a73247260/", 
-  image: "/images/Shourya Chetan.png",
+    name: "Vedang Goel",
+    role: "Webmaster",
+    image: "/images/placeholder.png",
     category: "student",
-    achievements: ["Social Media Expert", "Content Creator"],
-    expertise: ["Social Media", "Content Creation"]
+    expertise: ["Web Development", "UI/UX"]
+  },
+  {
+    name: "Vaibhav Sharma",
+    role: "Tech Lead",
+    image: "/images/placeholder.png",
+    category: "student",
+    expertise: ["Technical Strategy", "Software Engineering"]
+  },
+  {
+    name: "Apurva Kumar Yadav",
+    role: "Tech Co-Lead",
+    image: "/images/placeholder.png",
+    category: "student",
+    expertise: ["Technical Support", "Development"]
+  },
+  {
+    name: "Anisha Dubey",
+    role: "Tech Co-Lead",
+    image: "/images/placeholder.png",
+    category: "student",
+    expertise: ["Technical Support", "Development"]
+  },
+  {
+    name: "Aditya Anand",
+    role: "Social Media Head",
+    image: "/images/placeholder.png",
+    category: "student",
+    expertise: ["Social Media", "Content Strategy"]
+  },
+  {
+    name: "Cherry Gupta",
+    role: "PR and Outreach",
+    image: "/images/placeholder.png",
+    category: "student",
+    expertise: ["Public Relations", "Outreach"]
+  },
+  {
+    name: "Vaishnavi Bansal",
+    role: "PR and Outreach",
+    image: "/images/placeholder.png",
+    linkedin: "https://www.linkedin.com/",
+    category: "student",
+    expertise: ["Public Relations", "Outreach"]
   }
 ];
 
@@ -120,7 +132,7 @@ const facultyLeadership = facultyMembers.filter(member =>
   member.role.toLowerCase().includes("director") || member.role.toLowerCase().includes("dean")
 );
 const facultyCoordinators = facultyMembers.filter(member => !facultyLeadership.includes(member));
-const leadershipGridPositions = ["lg:col-span-2 lg:col-start-2", "lg:col-span-2 lg:col-start-4"];
+const leadershipGridPositions = ["lg:col-span-2 lg:col-start-3", "lg:col-span-2 lg:col-start-4"];
 const coordinatorGridPositions = ["lg:col-span-2", "lg:col-span-2 lg:col-start-3", "lg:col-span-2 lg:col-start-5"];
 const studentMembers = teamMembers.filter(member => member.category === "student");
 
@@ -135,7 +147,7 @@ const TeamCard = ({ member, index }: TeamCardProps) => {
       data-reveal
       data-reveal-direction="up"
       data-reveal-delay={`${200 + index * 100}`}
-      className="group relative p-6 rounded-2xl bg-slate-800/80 backdrop-blur-md border border-slate-600/30 hover:border-primary/50 hover:bg-slate-700/80 transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl hover:shadow-primary/25 flex flex-col h-full"
+      className="group relative p-6 rounded-2xl bg-slate-800/80 backdrop-blur-md border border-slate-600/30 hover:border-primary/50 hover:bg-slate-700/80 transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl hover:shadow-primary/25 flex flex-col h-full w-full"
     >
     <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
     
@@ -206,21 +218,19 @@ const TeamCard = ({ member, index }: TeamCardProps) => {
       )}
       
       {/* LinkedIn Button - anchored to bottom */}
-      {member.linkedin && (
-        <div className="mt-4">
-          <Button
-            variant="outline" 
-            size="sm"
-            className="group/btn border-primary/30 hover:bg-primary hover:text-white hover:border-primary shadow-lg hover:shadow-primary/25 transform hover:-translate-y-1 transition-all duration-300"
-            asChild
-          >
-            <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center w-full">
-              <Linkedin className="h-4 w-4 mr-2 group-hover/btn:scale-110 transition-transform duration-300" />
-              Connect
-            </a>
-          </Button>
-        </div>
-      )}
+      <div className="mt-auto pt-4">
+        <Button
+          variant="outline" 
+          size="sm"
+          className="group/btn border-primary/30 hover:bg-primary hover:text-white hover:border-primary shadow-lg hover:shadow-primary/25 transform hover:-translate-y-1 transition-all duration-300"
+          asChild
+        >
+          <a href={member.linkedin || "https://www.linkedin.com/"} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center w-full">
+            <Linkedin className="h-4 w-4 mr-2 group-hover/btn:scale-110 transition-transform duration-300" />
+            Connect
+          </a>
+        </Button>
+      </div>
     </div>
   </div>
   );
@@ -265,7 +275,7 @@ export const TeamSection = () => {
           </div>
           
           <div className="space-y-6">
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-6">
               {facultyLeadership.map((member, index) => (
                 <div key={member.name} className={`flex justify-center ${leadershipGridPositions[index] ?? "lg:col-span-2"}`}>
                   <TeamCard member={member} index={index} />
@@ -317,15 +327,14 @@ export const TeamSection = () => {
 
         {/* Team Stats */}
         <div className="mt-20 text-center" data-reveal data-reveal-direction="up" data-reveal-delay="1000">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-6 sm:gap-8">
             {[
-              { number: "5", label: "Faculty Members", icon: GraduationCap },
-              { number: "6", label: "Student Leaders", icon: Users },
-              { number: "11", label: "Total Team Size", icon: Award }
+              { number: "4", label: "Faculty Members", icon: GraduationCap },
+              { number: "25", label: "Team Size", icon: Award }
             ].map((stat, index) => (
               <div 
                 key={index}
-                className="group p-6 rounded-2xl bg-slate-800/80 backdrop-blur-md border border-slate-600/30 hover:border-primary/50 hover:bg-slate-700/80 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/25"
+                className="group p-6 sm:p-8 w-full sm:min-w-[320px] sm:flex-1 sm:max-w-[400px] rounded-2xl bg-slate-800/80 backdrop-blur-md border border-slate-600/30 hover:border-primary/50 hover:bg-slate-700/80 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/25"
               >
                 <div className="flex justify-center mb-4">
                   <div className="p-4 bg-primary/20 rounded-xl group-hover:bg-primary/30 transition-colors duration-300">

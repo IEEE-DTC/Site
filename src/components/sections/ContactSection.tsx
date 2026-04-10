@@ -267,11 +267,11 @@ export const ContactSection = () => {
 
         {/* Enhanced Footer */}
         <div data-reveal data-reveal-direction="up" data-reveal-delay="1000" className="mt-20 pt-8 border-t border-primary/20 text-center">
-          <div className="inline-flex items-center space-x-4 bg-gradient-to-r from-primary/20 to-blue-600/20 border border-primary/30 rounded-2xl px-8 py-6 backdrop-blur-md">
+          <div className="inline-flex flex-col sm:flex-row items-center space-y-3 sm:space-y-0 sm:space-x-4 bg-gradient-to-r from-primary/20 to-blue-600/20 border border-primary/30 rounded-2xl px-6 sm:px-8 py-4 sm:py-6 backdrop-blur-md">
             <div className="p-3 bg-primary rounded-full">
               <Globe className="h-6 w-6 text-white" />
             </div>
-            <div className="text-left">
+            <div className="text-center sm:text-left">
               <h4 className="text-xl font-semibold text-white">IEEE-DTC Student Branch</h4>
               <p className="text-slate-300">Delhi Technical Campus • Advancing Technology for Humanity</p>
             </div>

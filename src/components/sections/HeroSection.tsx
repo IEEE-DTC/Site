@@ -134,7 +134,7 @@ export const HeroSection = () => {
             </div>
 
             {/* Enhanced CTA buttons */}
-            <div data-reveal data-reveal-direction="up" data-reveal-delay="200" className="flex flex-wrap gap-4">
+            <div data-reveal data-reveal-direction="up" data-reveal-delay="200" className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
               <Button 
                 size="lg" 
                 className="group relative overflow-hidden bg-gradient-to-r from-primary to-blue-600 text-white hover:from-blue-600 hover:to-primary shadow-2xl hover:shadow-primary/25 transform hover:-translate-y-1 transition-all duration-300 rounded-2xl px-8 py-4 text-lg font-semibold btn-shine"
@@ -159,7 +159,7 @@ export const HeroSection = () => {
             </div>
 
             {/* Enhanced Quick Stats */}
-            <div className="grid grid-cols-3 gap-6 pt-8">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 pt-8">
               {[
                 { number: "500+", label: "Members", icon: Users },
                 { number: "50+", label: "Events", icon: Calendar },
@@ -167,7 +167,7 @@ export const HeroSection = () => {
               ].map((stat, index) => (
                 <div data-reveal data-reveal-direction="up" data-reveal-delay={`${300 + index * 100}`}
                   key={index}
-                  className={`group relative p-6 rounded-2xl bg-slate-800/80 backdrop-blur-md border border-slate-600/30 hover:border-primary/50 hover:bg-slate-700/80 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/25`}
+                  className={`group relative p-4 sm:p-6 rounded-2xl bg-slate-800/80 backdrop-blur-md border border-slate-600/30 hover:border-primary/50 hover:bg-slate-700/80 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/25`}
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <div className="relative z-10 text-center">
