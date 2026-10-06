@@ -1,4 +1,4 @@
-import { Calendar, Clock, MapPin, Users, ExternalLink, ArrowRight } from "lucide-react";
+import { Calendar, Clock, MapPin, Users, ExternalLink, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect, useRef, useState } from "react";
 import { AnimatedHeading } from "@/components/AnimatedHeading";
@@ -7,6 +7,8 @@ import techSagarImg from "@/assets/tech sagar.jpg";
 import inauguralImg from "@/assets/inaugural.jpg";
 import expertTalkImg from "@/assets/expert talk.jpeg";
 import upcomingEventImg from "@/assets/Dr. Aakarsh Malhotra.jpeg";
+import azure1Img from "@/assets/azure1.jpg";
+import azure2Img from "@/assets/azure2.jpg";
 
 interface Event {
   id: string;
@@ -16,6 +18,7 @@ interface Event {
   location: string;
   description: string;
   image: string;
+  images?: string[];
   status: "completed" | "upcoming";
   hasReport?: boolean;
   reportPdf?: string;
@@ -79,6 +82,18 @@ const events: Event[] = [
     image: upcomingEventImg,
     status: "upcoming",
     registrationUrl: "#"
+  },
+  {
+    id: "6",
+    title: "Industrial Visit to Microsoft India (R&D), Noida",
+    date: "2025",
+    time: "10:00 AM - 4:00 PM",
+    location: "Microsoft India (R&D), Noida",
+    description: "The IEEE Student Branch – Delhi Technical Campus, in collaboration with HackBriven, organized an Industrial Visit to Microsoft India (R&D), Noida, for final and pre-final year students. The visit provided valuable exposure to the corporate environment, emerging technologies, and career opportunities, with insightful interactions with industry experts Shivani Joshi and Shivam Rawat.",
+    image: azure2Img,
+    images: [azure2Img, azure1Img],
+    status: "completed",
+    category: "Industrial Visit"
   }
 ];
 
@@ -88,140 +103,277 @@ interface EventCardProps {
   isVisible: boolean;
 }
 
-const EventCard = ({ event, index, isVisible }: EventCardProps) => {
-  const isEven = index % 2 === 0;
-  const isExpertEvent = event.id === "4" || event.id === "5";
-  const [cardVisible, setCardVisible] = useState(false);
-  const cardRef = useRef<HTMLDivElement>(null);
-  
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => setCardVisible(true), index * 300);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.3 }
-    );
+/* =========================================================
+   EVENT IMAGE CARD
+   ========================================================= */
 
-    if (cardRef.current) {
-      observer.observe(cardRef.current);
-    }
-
-    return () => {
-      if (cardRef.current) {
-        observer.unobserve(cardRef.current);
-      }
-    };
-  }, [index]);
-  
+const EventImageCard = ({
+  event,
+  imageList,
+  currentImgIndex,
+  setCurrentImgIndex,
+  prevImage,
+  nextImage,
+}: {
+  event: Event;
+  imageList: string[];
+  currentImgIndex: number;
+  setCurrentImgIndex: React.Dispatch<React.SetStateAction<number>>;
+  prevImage: (e: React.MouseEvent) => void;
+  nextImage: (e: React.MouseEvent) => void;
+}) => {
   return (
-    <div ref={cardRef} className={`flex flex-col lg:flex-row items-center gap-8 ${!isEven ? 'lg:flex-row-reverse' : ''}`}>
-      {/* Timeline connector */}
-      <div className="hidden lg:flex flex-col items-center">
-        <div className={`w-4 h-4 rounded-full bg-primary flex-shrink-0 ${event.status === 'upcoming' ? 'animate-pulse' : ''}`}></div>
-        <div className="w-0.5 h-24 bg-primary/20 mt-4"></div>
-      </div>      {/* Enhanced Event Image Card */}
-      <div data-reveal data-reveal-direction={isEven ? 'right' : 'left'} data-reveal-delay={`${index * 200}`}
-           className={`w-full lg:basis-7/12 grid items-center justify-center ${isEven ? 'lg:justify-start' : 'lg:justify-end'} transition-all duration-1000 ease-out`}>
-        <div className={`relative overflow-hidden rounded-2xl bg-slate-800/80 backdrop-blur-md border border-slate-600/30 hover:border-primary/50 hover:bg-slate-700/80 transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl hover:shadow-primary/25 p-6 min-h-[44px] group ${isExpertEvent ? 'max-w-[420px] mx-auto lg:mx-0' : ''}`}>
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-          <div className="relative z-10">
-            {/* Category Badge */}
-            {event.category && (
-              <div className="absolute top-6 left-6 z-20">
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-primary/20 text-primary border border-primary/30 backdrop-blur-sm">
-                  {event.category}
-                </span>
-              </div>
-            )}
-            {/* Status Badge */}
-            <div className="absolute top-2 right-6 z-20">
-              <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
-                event.status === 'upcoming' 
-                  ? 'bg-gradient-to-r from-primary to-blue-500 text-white shadow-lg' 
-                  : 'bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg'
-              }`}>
-                {event.status === 'upcoming' ? 'Upcoming' : 'Completed'}
-              </span>
-            </div>
-            {/* Image Container */}
-            <div className={`relative overflow-hidden rounded-xl ${isExpertEvent ? 'bg-slate-900/60 flex items-center justify-center' : ''}`}>
-              <img
-                src={event.image}
-                alt={event.title}
-                className={`w-full h-full transition-transform duration-700 rounded-xl ${isExpertEvent ? 'object-contain group-hover:scale-100' : 'object-cover group-hover:scale-105'}`}
-                style={{ maxHeight: isExpertEvent ? '24rem' : '28rem' }}
-              />
-            </div>
+    <div className="w-full max-w-[380px]">
+      <div
+        className="
+          relative overflow-hidden rounded-2xl
+          bg-slate-800/80 backdrop-blur-md
+          border border-slate-600/30
+          hover:border-primary/50
+          transition-all duration-500
+          hover:-translate-y-2
+          hover:shadow-2xl hover:shadow-primary/20
+          p-4 group
+        "
+      >
+        {/* Soft hover overlay */}
+        <div
+          className="
+            absolute inset-0 rounded-2xl
+            bg-gradient-to-br from-primary/5 to-transparent
+            opacity-0 group-hover:opacity-100
+            transition-opacity duration-500
+            pointer-events-none
+          "
+        />
+
+        {/* Category badge */}
+        {event.category && (
+          <div className="absolute top-3 left-3 z-30">
+            <span
+              className="
+                px-3 py-1 rounded-full
+                text-xs font-medium
+                bg-primary/20 text-primary
+                border border-primary/30
+                backdrop-blur-sm
+              "
+            >
+              {event.category}
+            </span>
           </div>
+        )}
+
+        {/* Status badge */}
+        <div className="absolute top-3 right-3 z-30">
+          <span
+            className={`
+              px-3 py-1.5 rounded-full
+              text-xs sm:text-sm font-semibold
+              shadow-lg
+              ${
+                event.status === "upcoming"
+                  ? "bg-gradient-to-r from-primary to-blue-500 text-white"
+                  : "bg-gradient-to-r from-green-500 to-emerald-500 text-white"
+              }
+            `}
+          >
+            {event.status === "upcoming" ? "Upcoming" : "Completed"}
+          </span>
+        </div>
+
+        {/* =====================================================
+            FIXED, COMPACT POSTER WINDOW
+            ===================================================== */}
+        <div
+          className="
+            relative z-10
+            w-full
+            h-[320px] sm:h-[340px]
+            rounded-xl
+            bg-slate-900/80
+            overflow-hidden
+            flex items-center justify-center
+          "
+        >
+          <img
+            src={imageList[currentImgIndex]}
+            alt={event.title}
+            className="
+              block
+              max-w-full
+              max-h-full
+              w-auto
+              h-auto
+              object-contain
+              rounded-lg
+              transition-transform duration-500
+              group-hover:scale-[1.02]
+            "
+          />
+
+          {/* Carousel controls */}
+          {imageList.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={prevImage}
+                className="
+                  absolute left-2 top-1/2 -translate-y-1/2 z-40
+                  p-2 rounded-full
+                  bg-slate-900/75 hover:bg-slate-900
+                  text-white
+                  transition-all duration-200
+                  border border-slate-700/50
+                  backdrop-blur-sm
+                "
+                aria-label="Previous image"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={nextImage}
+                className="
+                  absolute right-2 top-1/2 -translate-y-1/2 z-40
+                  p-2 rounded-full
+                  bg-slate-900/75 hover:bg-slate-900
+                  text-white
+                  transition-all duration-200
+                  border border-slate-700/50
+                  backdrop-blur-sm
+                "
+                aria-label="Next image"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+
+              {/* Carousel dots */}
+              <div
+                className="
+                  absolute bottom-3 left-1/2 -translate-x-1/2 z-40
+                  flex items-center gap-1.5
+                  px-3 py-1.5 rounded-full
+                  bg-slate-900/70
+                  backdrop-blur-sm
+                  border border-slate-700/40
+                "
+              >
+                {imageList.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setCurrentImgIndex(idx);
+                    }}
+                    className={`
+                      h-2 rounded-full
+                      transition-all duration-300
+                      ${
+                        idx === currentImgIndex
+                          ? "bg-primary w-4"
+                          : "bg-white/50 w-2 hover:bg-white/80"
+                      }
+                    `}
+                    aria-label={`Slide ${idx + 1}`}
+                  />
+                ))}
+              </div>
+            </>
+          )}
         </div>
       </div>
+    </div>
+  );
+};
 
-      {/* Enhanced Event Details */}
-  <div data-reveal data-reveal-direction={isEven ? 'left' : 'right'} data-reveal-delay={`${index * 200 + 100}`}
-       className={`w-full lg:basis-5/12 space-y-8 transition-all duration-1000 ease-out`}>
-        <div className="space-y-6">
-          <div className="space-y-4">
-            <h3 className="text-xl sm:text-3xl font-display font-bold text-white leading-tight group-hover:text-primary transition-colors duration-300">
-              {event.title}
-            </h3>
-            
-            {/* Event Meta Info */}
-            <div className="space-y-4">
-              <div className="flex items-center text-slate-300 group-hover:text-white transition-colors duration-300">
-                <div className="p-2 bg-primary/20 rounded-lg mr-4 group-hover:bg-primary/30 transition-colors duration-300">
-                  <Calendar className="h-5 w-5 text-primary" />
-                </div>
-                <span className="text-base sm:text-lg font-medium">{event.date}</span>
-              </div>
-              
-              <div className="flex items-center text-slate-300 group-hover:text-white transition-colors duration-300">
-                <div className="p-2 bg-primary/20 rounded-lg mr-4 group-hover:bg-primary/30 transition-colors duration-300">
-                  <Clock className="h-5 w-5 text-primary" />
-                </div>
-                <span className="text-base sm:text-lg font-medium">{event.time}</span>
-              </div>
-              
-              <div className="flex items-center text-slate-300 group-hover:text-white transition-colors duration-300">
-                <div className="p-2 bg-primary/20 rounded-lg mr-4 group-hover:bg-primary/30 transition-colors duration-300">
-                  <MapPin className="h-5 w-5 text-primary" />
-                </div>
-                <span className="text-base sm:text-lg font-medium">{event.location}</span>
-              </div>
+/* =========================================================
+   EVENT DETAILS
+   ========================================================= */
+
+const EventDetails = ({ event }: { event: Event }) => {
+  return (
+    <div className="w-full max-w-xl">
+      <div className="space-y-7">
+        {/* Title */}
+        <h3 className="text-xl sm:text-3xl font-display font-bold text-white leading-tight">
+          {event.title}
+        </h3>
+
+        {/* Event metadata */}
+        <div className="space-y-4">
+          <div className="flex items-center text-slate-300">
+            <div className="p-2.5 bg-primary/20 rounded-lg mr-4 flex-shrink-0">
+              <Calendar className="h-5 w-5 text-primary" />
             </div>
+            <span className="text-base sm:text-lg font-medium">
+              {event.date}
+            </span>
           </div>
 
-          <p className="text-slate-300 leading-relaxed text-base sm:text-lg max-w-xl">
-            {event.description}
-          </p>
+          <div className="flex items-center text-slate-300">
+            <div className="p-2.5 bg-primary/20 rounded-lg mr-4 flex-shrink-0">
+              <Clock className="h-5 w-5 text-primary" />
+            </div>
+            <span className="text-base sm:text-lg font-medium">
+              {event.time}
+            </span>
+          </div>
+
+          <div className="flex items-center text-slate-300">
+            <div className="p-2.5 bg-primary/20 rounded-lg mr-4 flex-shrink-0">
+              <MapPin className="h-5 w-5 text-primary" />
+            </div>
+            <span className="text-base sm:text-lg font-medium">
+              {event.location}
+            </span>
+          </div>
         </div>
 
-        {/* Enhanced CTA Buttons */}
-        <div className="flex gap-4 pt-4">
-          {event.status === 'upcoming' && (
-            <Button 
-              className="group relative overflow-hidden bg-gradient-to-r from-primary to-blue-600 text-white hover:from-blue-600 hover:to-primary shadow-xl hover:shadow-primary/25 transform hover:-translate-y-1 transition-all duration-300 rounded-2xl px-8 py-4 text-lg font-semibold min-h-[44px]"
-              onClick={() => event.registrationUrl && window.open(event.registrationUrl, '_blank')}
+        {/* Description */}
+        <p className="text-slate-300 leading-relaxed text-base sm:text-lg max-w-xl">
+          {event.description}
+        </p>
+
+        {/* Buttons */}
+        <div className="flex gap-4 pt-2 flex-wrap">
+          {event.status === "upcoming" && (
+            <Button
+              className="
+                bg-gradient-to-r from-primary to-blue-600
+                text-white
+                hover:from-blue-600 hover:to-primary
+                shadow-xl hover:shadow-primary/25
+                transition-all duration-300
+                rounded-2xl px-6 py-3
+                font-semibold
+              "
+              onClick={() => {
+                if (event.registrationUrl) {
+                  window.open(event.registrationUrl, "_blank");
+                }
+              }}
               disabled={!event.registrationUrl}
             >
-              <span className="relative z-10 flex items-center">
+              <span className="flex items-center">
                 Register Now
-                <ExternalLink className="ml-2 h-5 w-5 group-hover:scale-110 transition-transform duration-300" />
+                <ExternalLink className="ml-2 h-5 w-5" />
               </span>
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </Button>
           )}
+
           {event.reportPdf && (
             <Button
               variant="outline"
               className="border-primary/40 hover:bg-primary/10"
               onClick={() => {
                 if (event.reportPdf) {
-                  const link = document.createElement('a');
+                  const link = document.createElement("a");
                   link.href = event.reportPdf;
-                  link.download = event.reportPdf.split('/').pop() || 'report.pdf';
+                  link.download =
+                    event.reportPdf.split("/").pop() || "report.pdf";
                   document.body.appendChild(link);
                   link.click();
                   document.body.removeChild(link);
@@ -237,19 +389,196 @@ const EventCard = ({ event, index, isVisible }: EventCardProps) => {
   );
 };
 
+/* =========================================================
+   EVENT CARD / TIMELINE ROW
+   ========================================================= */
+
+const EventCard = ({
+  event,
+  index,
+  isVisible,
+}: EventCardProps) => {
+  const isEven = index % 2 === 0;
+
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [cardVisible, setCardVisible] = useState(isVisible);
+
+  const imageList =
+    event.images && event.images.length > 0
+      ? event.images
+      : [event.image];
+
+  const [currentImgIndex, setCurrentImgIndex] = useState(0);
+
+  const prevImage = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCurrentImgIndex(
+      (prev) => (prev - 1 + imageList.length) % imageList.length
+    );
+  };
+
+  const nextImage = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCurrentImgIndex(
+      (prev) => (prev + 1) % imageList.length
+    );
+  };
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => setCardVisible(true), index * 200);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    if (cardRef.current) {
+      observer.observe(cardRef.current);
+    }
+
+    return () => {
+      if (cardRef.current) {
+        observer.unobserve(cardRef.current);
+      }
+    };
+  }, [index]);
+
+  const imageBlock = (
+    <div
+      className={`
+        w-full max-w-[380px]
+        transition-all duration-1000 ease-out
+        ${
+          cardVisible
+            ? "opacity-100 translate-x-0"
+            : isEven
+            ? "opacity-0 translate-x-8"
+            : "opacity-0 -translate-x-8"
+        }
+      `}
+    >
+      <EventImageCard
+        event={event}
+        imageList={imageList}
+        currentImgIndex={currentImgIndex}
+        setCurrentImgIndex={setCurrentImgIndex}
+        prevImage={prevImage}
+        nextImage={nextImage}
+      />
+    </div>
+  );
+
+  const detailsBlock = (
+    <div
+      className={`
+        w-full max-w-xl
+        transition-all duration-1000 ease-out
+        ${
+          cardVisible
+            ? "opacity-100 translate-x-0"
+            : isEven
+            ? "opacity-0 -translate-x-8"
+            : "opacity-0 translate-x-8"
+        }
+      `}
+    >
+      <EventDetails event={event} />
+    </div>
+  );
+
+  return (
+    <div
+      ref={cardRef}
+      className="
+        relative
+        grid
+        grid-cols-1
+        lg:grid-cols-[minmax(0,1fr)_100px_minmax(0,1fr)]
+        items-center
+        min-h-[380px]
+      "
+    >
+      {/* =====================================================
+          LEFT SIDE
+          ===================================================== */}
+      <div
+        className="
+          lg:row-start-1
+          lg:col-start-1
+          w-full
+          flex
+          justify-end
+          lg:pr-12
+        "
+      >
+        {isEven ? imageBlock : detailsBlock}
+      </div>
+
+      {/* =====================================================
+          CENTER TIMELINE DOT
+          ===================================================== */}
+      <div
+        className="
+          hidden lg:flex
+          lg:row-start-1
+          lg:col-start-2
+          items-center
+          justify-center
+          h-full
+          relative
+          z-30
+          pointer-events-none
+        "
+      >
+        <div
+          className="
+            w-5 h-5
+            rounded-full
+            bg-primary
+            border-4 border-slate-900
+            shadow-lg shadow-primary/40
+          "
+        />
+      </div>
+
+      {/* =====================================================
+          RIGHT SIDE
+          ===================================================== */}
+      <div
+        className="
+          lg:row-start-1
+          lg:col-start-3
+          w-full
+          flex
+          justify-start
+          lg:pl-12
+        "
+      >
+        {isEven ? detailsBlock : imageBlock}
+      </div>
+
+      {/* Mobile spacer */}
+      <div className="lg:hidden h-10" />
+    </div>
+  );
+};
+
+/* =========================================================
+   EVENTS SECTION
+   ========================================================= */
+
 export const EventsSection = () => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-  const [timelineVisible, setTimelineVisible] = useState(false);
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const lightTimelineGradient = "from-[#60a5fa] via-[#3b82f6] to-[#60a5fa]";
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-          setTimelineVisible(true);
           observer.unobserve(entry.target);
         }
       },
@@ -268,7 +597,11 @@ export const EventsSection = () => {
   }, []);
 
   return (
-  <section ref={sectionRef} id="events" className="py-24 scroll-offset relative overflow-hidden">
+    <section
+      ref={sectionRef}
+      id="events"
+      className="py-24 scroll-offset relative overflow-hidden"
+    >
       {/* Background decoration */}
       <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_70%,rgba(59,130,246,0.05),transparent_50%)]" />
@@ -276,42 +609,81 @@ export const EventsSection = () => {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Enhanced Header */}
+        {/* Header */}
         <AnimatedHeading className="text-center mb-20">
           <div className="inline-flex items-center space-x-2 bg-primary/10 border border-primary/20 rounded-full px-6 py-3 mb-6">
             <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-            <span className="text-primary font-medium text-sm">Events & Activities</span>
+            <span className="text-primary font-medium text-sm">
+              Events & Activities
+            </span>
             <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
           </div>
-          
+
           <h2 className="text-5xl lg:text-6xl font-display font-bold text-white mb-6">
             Our <span className="text-primary">Events</span>
           </h2>
+
           <p className="text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
-            Discover our past achievements and upcoming opportunities for learning, growth, and innovation
+            Discover our past achievements and upcoming opportunities for
+            learning, growth, and innovation
           </p>
         </AnimatedHeading>
 
+        {/* =================================================
+            TIMELINE
+            ================================================= */}
         <div className="relative">
-          {/* Animated Timeline line */}
-          <div ref={timelineRef} className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full hidden lg:block">
-            <div className={`w-1 h-full bg-gradient-to-b ${lightTimelineGradient} dark:from-primary/20 dark:via-primary/60 dark:to-primary/20 transition-all duration-2000 ${timelineVisible ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-0'}`} 
-                 style={{ transformOrigin: 'top' }}></div>
+          {/* Vertical line belongs to the entire timeline area */}
+          <div
+            className="
+              absolute
+              top-0 bottom-0
+              left-1/2
+              -translate-x-1/2
+              w-[2px]
+              hidden lg:block
+              z-10
+              pointer-events-none
+            "
+          >
+            <div className="w-full h-full bg-gradient-to-b from-[#60a5fa] via-[#3b82f6] to-[#60a5fa]" />
           </div>
-          
-          <div className="space-y-20">
+
+          {/* Event rows */}
+          <div className="relative z-20 space-y-24">
             {events.map((event, index) => (
-              <EventCard key={event.id} event={event} index={index} isVisible={true} />
+              <EventCard
+                key={event.id}
+                event={event}
+                index={index}
+                isVisible={isVisible}
+              />
             ))}
           </div>
         </div>
 
-        {/* Enhanced CTA */}
-        <div className="text-center mt-20 animate-fade-up" style={{ animationDelay: '0.8s' }}>
-          <Button 
-            variant="outline" 
-            size="lg" 
-            className="group border-2 border-primary/30 text-primary hover:bg-primary hover:text-white hover:border-primary shadow-xl hover:shadow-primary/25 transform hover:-translate-y-1 transition-all duration-300 rounded-2xl px-8 py-4 text-lg font-semibold backdrop-blur-sm"
+        {/* Bottom CTA */}
+        <div
+          className="text-center mt-20 animate-fade-up"
+          style={{ animationDelay: "0.8s" }}
+        >
+          <Button
+            variant="outline"
+            size="lg"
+            className="
+              group
+              border-2 border-primary/30
+              text-primary
+              hover:bg-primary hover:text-white
+              hover:border-primary
+              shadow-xl hover:shadow-primary/25
+              transform hover:-translate-y-1
+              transition-all duration-300
+              rounded-2xl
+              px-8 py-4
+              text-lg font-semibold
+              backdrop-blur-sm
+            "
           >
             <span className="flex items-center">
               View All Events
